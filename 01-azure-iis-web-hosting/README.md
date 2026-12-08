@@ -36,18 +36,24 @@ The implementation covers cloud infrastructure deployment, remote server adminis
 
 ## Project Evidence
 
-Screenshots documenting the implementation are available below.
+The following screenshots document the implementation process.
 
 | Implementation | Evidence |
 |---|---|
-| Virtual machine deployment | [VM Overview](screenshots/01-vm-overview.png) |
-| Server administration | [Server Manager](screenshots/02-server-manager.png) |
-| IIS installation | [IIS Installation](screenshots/04-iis-installation.png) |
-| Network security | [NSG Inbound Rules](screenshots/07-inbound-rules.png) |
-| Firewall configuration | [Windows Firewall](screenshots/09-firewall-configuration.png) |
-| Web server configuration | [IIS Manager](screenshots/10-iis-manager.png) |
-| Website deployment | [Website Configuration](screenshots/12-website-configuration.png) |
-| Final result | [Live Website](screenshots/14-live-website.png) |
+| Virtual machine deployment | [VM Overview](01-azure-iis-web-hosting/screenshots/01-vm-overview.png) |
+| Server administration | [Server Manager](01-azure-iis-web-hosting/screenshots/02-server-manager.png) |
+| Roles and features | [Add Roles](01-azure-iis-web-hosting/screenshots/03-add-roles.png) |
+| IIS installation | [IIS Installation](01-azure-iis-web-hosting/screenshots/04-iis-installation.png) |
+| IIS installed | [IIS Installed](01-azure-iis-web-hosting/screenshots/05-iis-installed.png) |
+| Network security | [NSG Overview](01-azure-iis-web-hosting/screenshots/06-nsg-overview.png) |
+| Inbound rules | [Inbound Rules](01-azure-iis-web-hosting/screenshots/07-inbound-rules.png) |
+| Public IP testing | [Public IP Test](01-azure-iis-web-hosting/screenshots/08-public-ip-test.png) |
+| Firewall | [Firewall Configuration](01-azure-iis-web-hosting/screenshots/09-firewall-configuration.png) |
+| IIS management | [IIS Manager](01-azure-iis-web-hosting/screenshots/10-iis-manager.png) |
+| Website files | [Website Files](01-azure-iis-web-hosting/screenshots/11-website-files.png) |
+| Website configuration | [IIS Website Configuration](01-azure-iis-web-hosting/screenshots/12-website-configuration.png) |
+| Website started | [Website Started](01-azure-iis-web-hosting/screenshots/13-website-started.png) |
+| Final result | [Live Website](01-azure-iis-web-hosting/screenshots/14-live-website.png) |
 
 ## Results
 
