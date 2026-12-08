@@ -1,22 +1,24 @@
 # Azure Web Hosting Using Windows Server and IIS
 
-<sub>Cloud Infrastructure | Microsoft Azure | Windows Server | IIS</sub>
+**Category:** Cloud Infrastructure  
+**Platform:** Microsoft Azure  
+**Technologies:** Windows Server, IIS, Azure Virtual Machines, NSG, Windows Firewall, HTML
 
-## Project Overview
+## 1. Project Overview
 
-This project demonstrates the deployment of a Windows Server virtual machine on Microsoft Azure and the configuration of Internet Information Services (IIS) to host a custom HTML website.
+This project demonstrates the deployment and configuration of a Windows Server virtual machine in Microsoft Azure to host a custom website using Internet Information Services (IIS).
 
-The implementation covers cloud infrastructure deployment, remote server administration, network security configuration, web server installation and website publishing.
+The objective was to gain practical experience in cloud infrastructure deployment, Windows Server administration, network security configuration and web server management.
 
-## Architecture Diagram
+## 2. Architecture
 
-![Azure IIS Web Hosting Architecture](architecture.png)
-
-## Architecture
+The solution follows this traffic flow:
 
 **Client Browser → Azure Public IP → Network Security Group → Windows Firewall → IIS Web Server → Custom HTML Website**
 
-## Technologies Used
+![Azure IIS Web Hosting Architecture](architecture.png)
+
+## 3. Technologies Used
 
 - Microsoft Azure
 - Azure Virtual Machines
@@ -27,88 +29,108 @@ The implementation covers cloud infrastructure deployment, remote server adminis
 - Remote Desktop Protocol (RDP)
 - HTML
 
-## Implementation
+## 4. Implementation Steps
 
-1. Deployed a Windows Server virtual machine in Azure.
-2. Connected to the server using Remote Desktop.
-3. Installed IIS using Server Manager.
-4. Configured inbound HTTP traffic on port 80 through the Network Security Group.
-5. Configured Windows Firewall to allow HTTP traffic.
-6. Created a custom HTML website.
-7. Configured and started the website through IIS Manager.
-8. Tested external website accessibility using the Azure VM public IP address.
+### Step 1: Deploy Azure Virtual Machine
+Created and deployed a Windows Server virtual machine in Microsoft Azure.
 
-## Project Evidence
+### Step 2: Connect to Windows Server
+Established a remote connection to the virtual machine using Remote Desktop Protocol (RDP).
 
-### 1. Azure Virtual Machine
+### Step 3: Install IIS
+Used Server Manager and the Add Roles and Features wizard to install the Internet Information Services web server role.
+
+### Step 4: Configure Network Security
+Configured the Azure Network Security Group to allow inbound HTTP traffic through TCP port 80.
+
+### Step 5: Configure Windows Firewall
+Configured Windows Defender Firewall to permit the required HTTP traffic.
+
+### Step 6: Create Website Files
+Created a custom HTML website and placed the website files in the IIS web root directory.
+
+### Step 7: Configure IIS Website
+Used IIS Manager to configure the website and its HTTP binding.
+
+### Step 8: Start and Test Website
+Started the website and tested external accessibility through the virtual machine's public IP address.
+
+## 5. Project Evidence
+
+The following screenshots document the implementation process.
+
+### Azure Infrastructure
 ![VM Overview](01-vm-overview.png)
 
-### 2. Server Manager
+### Windows Server Administration
 ![Server Manager](02-server-manager.png)
 
-### 3. Installing Server Roles
+### Installing Server Roles
 ![Add Roles](03-add-roles.png)
 
-### 4. IIS Installation
+### IIS Installation
 ![IIS Installation](04-iis-installation.png)
 
-### 5. IIS Successfully Installed
 ![IIS Installed](05-iis-installed.png)
 
-### 6. Network Security Group
+### Network Security Configuration
 ![NSG Overview](06-nsg-overview.png)
 
-### 7. Inbound Security Rules
 ![Inbound Rules](07-inbound-rules.png)
 
-### 8. Public IP Test
 ![Public IP Test](08-public-ip-test.png)
 
-### 9. Windows Firewall
 ![Firewall Configuration](09-firewall-configuration.png)
 
-### 10. IIS Manager
+### IIS Configuration and Website Deployment
 ![IIS Manager](10-iis-manager.png)
 
-### 11. Website Files
 ![Website Files](11-website-files.png)
 
-### 12. Website Configuration
 ![Website Configuration](12-website-configuration.png)
 
-### 13. Website Started
 ![Website Started](13-website-started.png)
 
-### 14. Live Website
+### Final Result
 ![Live Website](14-live-website.png)
 
-## Results
+## 6. Results
 
-Successfully deployed and configured an IIS web server on an Azure Windows Server virtual machine.
+Successfully deployed a Windows Server virtual machine in Microsoft Azure and configured IIS to host a custom HTML website.
 
-The custom HTML website was accessible through the virtual machine's public IP address, demonstrating successful cloud deployment and web hosting.
+Verified that the website could be accessed externally using the virtual machine's public IP address over HTTP.
 
-## Skills Demonstrated
+## 7. Skills Demonstrated
 
-- Cloud infrastructure deployment
+- Azure virtual machine deployment
 - Windows Server administration
-- Azure VM management
-- IIS web server configuration
-- Network security configuration
-- Firewall management
+- Remote server management using RDP
+- IIS installation and configuration
+- Azure Network Security Group configuration
+- Windows Firewall management
+- HTTP connectivity testing
 - Website deployment and troubleshooting
 
-## Future Improvements
+## 8. Security Considerations
 
-- Implement HTTPS using SSL/TLS.
-- Configure a custom domain.
-- Implement Azure monitoring and alerts.
-- Automate deployment and configuration.
+- Configured inbound HTTP access through the Azure NSG.
+- Configured the Windows Firewall to permit HTTP traffic.
+- Used RDP for remote server administration.
 
-## Author
+**Future security improvements:** Restrict RDP access to trusted IP addresses, configure HTTPS using an SSL/TLS certificate and consider additional monitoring and access controls.
 
-**Walter Wodya**
+## 9. Future Improvements
 
+- Configure HTTPS using SSL/TLS.
+- Connect a custom domain name.
+- Implement Azure Monitor and alerts.
+- Automate infrastructure deployment.
+- Improve server hardening and security.
+
+## 10. Author
+
+**Walter Wodya**  
 Applied IT Student | Aspiring Cloud and Infrastructure Engineer
 
-[GitHub](https://github.com/WodyaWalter02-byte)
+[GitHub](https://github.com/WodyaWalter02-byte)  
+[LinkedIn](https://linkedin.com/in/walter-wodya-503572348)
