@@ -8,6 +8,10 @@ This project demonstrates the deployment of a Windows Server virtual machine on 
 
 The implementation covers cloud infrastructure deployment, remote server administration, network security configuration, web server installation and website publishing.
 
+## Architecture Diagram
+
+![Azure IIS Web Hosting Architecture](architecture.png)
+
 ## Architecture
 
 **Client Browser → Azure Public IP → Network Security Group → Windows Firewall → IIS Web Server → Custom HTML Website**
