@@ -40,24 +40,47 @@ The implementation covers cloud infrastructure deployment, remote server adminis
 
 ## Project Evidence
 
-The following screenshots document the implementation process.
+### 1. Azure Virtual Machine
+![VM Overview](01-vm-overview.png)
 
-| Implementation | Evidence |
-|---|---|
-| Virtual machine deployment | [VM Overview](01-azure-iis-web-hosting/screenshots/01-vm-overview.png) |
-| Server administration | [Server Manager](01-azure-iis-web-hosting/screenshots/02-server-manager.png) |
-| Roles and features | [Add Roles](01-azure-iis-web-hosting/screenshots/03-add-roles.png) |
-| IIS installation | [IIS Installation](01-azure-iis-web-hosting/screenshots/04-iis-installation.png) |
-| IIS installed | [IIS Installed](01-azure-iis-web-hosting/screenshots/05-iis-installed.png) |
-| Network security | [NSG Overview](01-azure-iis-web-hosting/screenshots/06-nsg-overview.png) |
-| Inbound rules | [Inbound Rules](01-azure-iis-web-hosting/screenshots/07-inbound-rules.png) |
-| Public IP testing | [Public IP Test](01-azure-iis-web-hosting/screenshots/08-public-ip-test.png) |
-| Firewall | [Firewall Configuration](01-azure-iis-web-hosting/screenshots/09-firewall-configuration.png) |
-| IIS management | [IIS Manager](01-azure-iis-web-hosting/screenshots/10-iis-manager.png) |
-| Website files | [Website Files](01-azure-iis-web-hosting/screenshots/11-website-files.png) |
-| Website configuration | [IIS Website Configuration](01-azure-iis-web-hosting/screenshots/12-website-configuration.png) |
-| Website started | [Website Started](01-azure-iis-web-hosting/screenshots/13-website-started.png) |
-| Final result | [Live Website](01-azure-iis-web-hosting/screenshots/14-live-website.png) |
+### 2. Server Manager
+![Server Manager](02-server-manager.png)
+
+### 3. Installing Server Roles
+![Add Roles](03-add-roles.png)
+
+### 4. IIS Installation
+![IIS Installation](04-iis-installation.png)
+
+### 5. IIS Successfully Installed
+![IIS Installed](05-iis-installed.png)
+
+### 6. Network Security Group
+![NSG Overview](06-nsg-overview.png)
+
+### 7. Inbound Security Rules
+![Inbound Rules](07-inbound-rules.png)
+
+### 8. Public IP Test
+![Public IP Test](08-public-ip-test.png)
+
+### 9. Windows Firewall
+![Firewall Configuration](09-firewall-configuration.png)
+
+### 10. IIS Manager
+![IIS Manager](10-iis-manager.png)
+
+### 11. Website Files
+![Website Files](11-website-files.png)
+
+### 12. Website Configuration
+![Website Configuration](12-website-configuration.png)
+
+### 13. Website Started
+![Website Started](13-website-started.png)
+
+### 14. Live Website
+![Live Website](14-live-website.png)
 
 ## Results
 
