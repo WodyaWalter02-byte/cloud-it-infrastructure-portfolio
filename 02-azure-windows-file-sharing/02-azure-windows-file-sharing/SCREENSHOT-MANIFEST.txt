@@ -1,0 +1,12 @@
+01-virtual-network-overview.webp  <-  Screenshot 2026-12-21 133254.webp
+02-vm1-file-server-overview.webp  <-  Screenshot 2026-12-21 134620.webp
+03-vm2-client-overview.webp  <-  Screenshot 2026-12-21 135515.webp
+04-vm1-private-ip-verification.webp  <-  Screenshot 2026-12-21 140716.webp
+05-file-server-role-installed.webp  <-  Screenshot 2026-12-21 141337.webp
+06-shared-folder-and-test-file.webp  <-  Screenshot 2026-12-21 142519.webp
+07-smb-share-and-permissions.webp  <-  Screenshot 2026-12-21 143505.webp
+08-vm2-smb-access-and-port-test.webp  <-  Screenshot 2026-12-21 143746.webp
+09-cross-vm-file-creation-verified.webp  <-  Screenshot 2026-12-21 144236.webp
+10-welcome-file-edited-on-vm2.webp  <-  Screenshot 2026-12-21 144639.webp
+11-file-edit-visible-on-vm1.webp  <-  Screenshot 2026-12-21 144701.webp
+12-file-server-role-installation-progress.webp  <-  Screenshot 2026-12-21 140954.webp
