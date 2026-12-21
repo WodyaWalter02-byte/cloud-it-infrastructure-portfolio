@@ -41,4 +41,4 @@ See the `screenshots/` directory. Screenshots are named in project workflow orde
 - Deallocate both VMs when the lab is not in use. Review disks and public IP resources separately because some resources may continue to incur charges while VMs are stopped.
 
 ## Author
-Applied Information Technology student — ISBAT University, Uganda.
+WODYA WALTER Applied Information Technology student — ISBAT University, Uganda.
