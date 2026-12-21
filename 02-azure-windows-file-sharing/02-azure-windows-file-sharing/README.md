@@ -1,16 +1,28 @@
-# Azure Windows Server File Sharing Project
+# Azure Windows Server File Sharing
 
-## Project Overview
+**Category:** Cloud Infrastructure  
+**Platform:** Microsoft Azure  
+**Technologies:** Windows Server, Azure Virtual Machines, Virtual Network, Subnets, SMB, PowerShell, Windows Firewall, NTFS Permissions
+
+## 1. Project Overview
 
 This project demonstrates the deployment and configuration of a Windows Server file-sharing environment using Microsoft Azure.
 
-I built a two-virtual-machine lab in Azure, where one Windows Server virtual machine acts as a central file server while the second virtual machine accesses shared files over a private virtual network.
+The solution consists of two Windows Server virtual machines deployed within the same Azure Virtual Network but connected to separate subnets.
 
-The project demonstrates practical skills in Windows Server administration, Azure networking, SMB configuration, access control, and infrastructure troubleshooting.
+VM1 acts as the central file server, hosting an SMB shared folder, while VM2 accesses the shared resources over the private network.
 
-## Architecture
+The objective was to gain practical experience in Azure networking, Windows Server administration, SMB file sharing, access control and infrastructure troubleshooting.
 
-The environment consists of two Windows virtual machines connected through an Azure Virtual Network.
+## 2. Architecture
+
+The solution follows this communication flow:
+
+**VM2 Client → Azure Virtual Network → VM1 File Server → SMB Shared Folder**
+
+![Azure Windows Server File Sharing Architecture](architecture.png)
+
+### Infrastructure Configuration
 
 | Component | Configuration |
 |---|---|
@@ -24,60 +36,228 @@ The environment consists of two Windows virtual machines connected through an Az
 | VM2 Private IP | `10.0.2.4` |
 | VM2 Subnet | `vm2-subnet` |
 | Shared Folder | `C:\SharedFiles` |
-| SMB Share Name | `SharedFiles` |
-| Network Share Path | `\\10.0.1.4\SharedFiles` |
+| SMB Share | `SharedFiles` |
+| UNC Path | `\\10.0.1.4\SharedFiles` |
 
-### Network Architecture
+## 3. Technologies Used
 
-```text
-                 Microsoft Azure
-                        |
-              Azure Virtual Network
-                 10.0.0.0/16
-                        |
-              -------------------
-              |                 |
-          VM1 Subnet         VM2 Subnet
-          10.0.1.0/24        10.0.2.0/24
-              |                 |
-       VM1-FileServer        VM2-Client
-         10.0.1.4
-              |
-       Windows File Server
-              |
-       C:\SharedFiles
-              |
-          SMB Share
-              |
-       \\10.0.1.4\SharedFiles
-                                |
-                       Access shared files
-                       Create and edit files
-```
+- Microsoft Azure
+- Azure Virtual Machines
+- Azure Virtual Network
+- Azure Subnets
+- Windows Server
+- Windows File Server Role
+- Server Message Block (SMB)
+- PowerShell
+- Windows Defender Firewall
+- NTFS Permissions
+- Remote Desktop Protocol (RDP)
 
-## Implementation Process
+## 4. Implementation Steps
 
-### 1. Azure Network Configuration
-- Created an Azure Resource Group.
-- Deployed a Virtual Network with the address space `10.0.0.0/16`.
-- Created two separate subnets for the file server and client virtual machines.
+### Step 1: Create Azure Virtual Network
 
-### 2. Virtual Machine Deployment
-- Deployed two Windows Server virtual machines.
-- Connected both virtual machines to the same Azure Virtual Network.
-- Verified their private IP configurations and network connectivity.
+Created an Azure Virtual Network named `file-sharing-vnet` with the address space `10.0.0.0/16`.
 
-### 3. Windows File Server Configuration
+Configured two separate subnets:
 
-On VM1, I installed the Windows File Server role using PowerShell:
+- VM1 subnet: `10.0.1.0/24`
+- VM2 subnet: `10.0.2.0/24`
+
+### Step 2: Deploy Windows Server Virtual Machines
+
+Deployed two Windows Server virtual machines in Microsoft Azure.
+
+- VM1-FileServer: `10.0.1.4`
+- VM2-Client: `10.0.2.4`
+
+Connected both virtual machines to the same virtual network using their respective subnets.
+
+### Step 3: Install Windows File Server Role
+
+Connected to VM1 using Remote Desktop Protocol (RDP).
+
+Installed the Windows File Server role using PowerShell:
 
 ```powershell
 Install-WindowsFeature FS-FileServer -IncludeManagementTools
 ```
 
-I then:
-- Created the `C:\SharedFiles` directory.
-- Created a `Welcome.txt` test file.
+### Step 4: Create Shared Folder
+
+Created a directory named `SharedFiles` on VM1.
+
+```powershell
+New-Item -Path "C:\SharedFiles" -ItemType Directory
+```
+
+Created a test file named `Welcome.txt` to verify file-sharing functionality.
+
+### Step 5: Configure Windows Firewall
+
+Enabled the relevant Windows File and Printer Sharing firewall rules to support SMB communication.
+
+```powershell
+Enable-NetFirewallRule -DisplayGroup "File and Printer Sharing"
+```
+
+### Step 6: Configure SMB File Sharing
+
+Created an SMB network share on VM1.
+
+```powershell
+New-SmbShare -Name "SharedFiles" -Path "C:\SharedFiles" -ChangeAccess "azureuser"
+```
+
+Configured NTFS Modify permissions for the `azureuser` account.
+
+```powershell
+icacls "C:\SharedFiles" /grant "azureuser:(OI)(CI)M" /T
+```
+
+### Step 7: Test Network Connectivity
+
+From VM2, tested connectivity to VM1 through SMB TCP port 445.
+
+```powershell
+Test-NetConnection 10.0.1.4 -Port 445
+```
+
+The test returned:
+
+`TcpTestSucceeded: True`
+
+### Step 8: Access Shared Folder from VM2
+
+Accessed the shared folder from VM2 using the UNC network path:
+
+```text
+\\10.0.1.4\SharedFiles
+```
+
+Successfully opened the shared folder and accessed the existing test file.
+
+### Step 9: Test File Creation and Modification
+
+Created a new file named `VM2-Test.txt` from VM2 inside the shared folder.
+
+Modified the existing `Welcome.txt` file from VM2.
+
+Verified from VM1 that the newly created file and updated file contents were available.
+
+## 5. Project Evidence
+
+The following screenshots document the deployment, configuration and testing process.
+
+### Azure Infrastructure
+
+**01. Virtual Network Configuration**
+
+![Virtual Network Configuration](screenshots/01-vnet-overview.png)
+
+**02. VM1 File Server Overview**
+
+![VM1 File Server](screenshots/02-vm1-overview.png)
+
+**03. VM2 Client Overview**
+
+![VM2 Client](screenshots/03-vm2-overview.png)
+
+### Windows Server Administration
+
+**04. Windows File Server Role Installation**
+
+![File Server Role Installation](screenshots/04-file-server-role.png)
+
+**05. Shared Folder Creation**
+
+![Shared Folder Creation](screenshots/05-shared-folder.png)
+
+### SMB and Security Configuration
+
+**06. Windows Firewall Configuration**
+
+![Windows Firewall Configuration](screenshots/06-firewall-configuration.png)
+
+**07. SMB Share Configuration**
+
+![SMB Share Configuration](screenshots/07-smb-share-configuration.png)
+
+**08. NTFS Permissions Configuration**
+
+![NTFS Permissions](screenshots/08-ntfs-permissions.png)
+
+### Network Connectivity Testing
+
+**09. SMB Connectivity Test**
+
+![SMB Connectivity Test](screenshots/09-smb-connectivity-test.png)
+
+**10. Shared Folder Access from VM2**
+
+![VM2 Shared Folder Access](screenshots/10-vm2-shared-folder-access.png)
+
+### File Sharing Validation
+
+**11. Cross-VM File Creation**
+
+![Cross VM File Creation](screenshots/11-cross-vm-file-creation.png)
+
+**12. Cross-VM File Modification**
+
+![Cross VM File Modification](screenshots/12-cross-vm-file-modification.png)
+
+## 6. Results
+
+Successfully deployed a two-VM Windows Server file-sharing environment in Microsoft Azure.
+
+Configured VM1 as an SMB file server and VM2 as a client accessing shared resources through the private Azure network.
+
+Verified that:
+
+- SMB connectivity through TCP port 445 was successful.
+- VM2 could access the shared folder hosted on VM1.
+- Files created from VM2 appeared on VM1.
+- Files modified from VM2 reflected the changes on VM1.
+
+## 7. Skills Demonstrated
+
+- Azure virtual machine deployment.
+- Azure Virtual Network configuration.
+- Subnetting and private IP addressing.
+- Windows Server administration.
+- Windows File Server role installation.
+- SMB file-sharing configuration.
+- PowerShell administration.
+- Windows Firewall management.
+- NTFS and share permissions.
+- Network connectivity testing and troubleshooting.
+
+## 8. Security Considerations
+
+- Used private IP addressing for communication between the virtual machines.
+- Configured Windows Firewall rules to support SMB traffic.
+- Configured share and NTFS permissions to control access to shared resources.
+- RDP should be restricted to trusted source IP addresses.
+- SMB access should be limited to trusted networks and authorised users.
+- Deallocated virtual machines when the lab was not in use to manage Azure costs.
+
+## 9. Future Improvements
+
+- Implement Active Directory Domain Services for centralised authentication.
+- Integrate the file server with a Windows Server domain.
+- Implement centralised user and group-based access control.
+- Configure auditing of shared-folder access.
+- Implement automated server backups.
+- Explore Azure Monitor for infrastructure monitoring.
+
+## 10. Author
+
+**Walter Wodya**
+
+Applied IT Student | Aspiring Cloud and Infrastructure Engineer
+
+**GitHub:** [WodyaWalter02-byte](https://github.com/WodyaWalter02-byte)
 - Configured the folder as an SMB network share.
 
 ### 4. Network and Firewall Configuration
