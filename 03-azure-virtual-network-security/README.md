@@ -2,144 +2,167 @@
 
 ## 1. Project Overview
 
-This project demonstrates the configuration of a segmented Azure Virtual Network (VNet) with dedicated subnets and Network Security Groups (NSGs).
+This project demonstrates how to design and configure a segmented Azure Virtual Network (VNet) using subnets and Network Security Groups (NSGs).
 
-The objective was to create separate network segments for web-facing resources and management resources, then apply inbound security rules to control network traffic.
+The project focuses on separating web-facing resources from management resources and controlling inbound network traffic through security rules.
 
-The project was implemented using the Microsoft Azure Portal.
+The infrastructure was configured using the Microsoft Azure Portal under an Azure for Students subscription.
 
 ## 2. Project Objectives
 
-- Create and configure an Azure Virtual Network.
-- Divide the virtual network into separate subnets.
-- Configure Network Security Groups.
-- Allow HTTP and HTTPS traffic to the web subnet.
-- Restrict Remote Desktop Protocol (RDP) access to a trusted public IP.
+- Create an Azure Virtual Network.
+- Configure an IPv4 address space.
+- Segment the VNet into dedicated subnets.
+- Create Network Security Groups.
+- Configure HTTP and HTTPS inbound access.
+- Restrict RDP access to a trusted public IP address.
 - Associate NSGs with their respective subnets.
-- Verify the network and security configuration.
+- Verify the final network configuration.
 
-## 3. Technologies Used
+## 3. Technologies and Services Used
 
 - Microsoft Azure
 - Azure Virtual Network
 - Azure Subnets
-- Network Security Groups (NSGs)
-- IPv4 Addressing
+- Network Security Groups
+- IPv4 addressing and CIDR notation
 - TCP/IP
 - Azure Portal
 
-## 4. Network Architecture
+## 4. Resource Group Configuration
 
-The virtual network was designed with two separate subnets:
+**Resource Group:** `network-security-rg`  
+**Region:** South Africa North  
+**Subscription:** Azure for Students
+
+The resource group was created to organize the network infrastructure resources for this project.
+
+![Azure resource group overview](./01-resource-group-overview.png)
+
+## 5. Virtual Network Configuration
 
 **Virtual Network:** `secure-vnet`  
 **Address Space:** `10.0.0.0/16`  
-**Resource Group:** `network-security-rg`  
 **Region:** South Africa North
 
-### Subnet Design
+The virtual network provides the private network address space used by the project's subnets.
 
-| Subnet | Address Range | Network Security Group |
+![Azure virtual network overview](./02-virtual-network-overview.png)
+
+## 6. Subnet Configuration
+
+The virtual network was divided into two subnets to separate web infrastructure from management resources.
+
+| Subnet | IPv4 Address Range | Network Security Group |
 |---|---|---|
 | web-subnet | 10.0.1.0/24 | web-nsg |
 | management-subnet | 10.0.2.0/24 | management-nsg |
 
-## 5. Network Security Configuration
+Each subnet provides a separate address range for resources that may be deployed in the future.
 
-### Web Network Security Group
+![Azure subnet configuration](./03-subnet-configuration.png)
 
-**NSG Name:** `web-nsg`
+## 7. Network Security Group Configuration
 
-The following inbound security rules were configured:
+Network Security Groups were created to control inbound traffic at the subnet level.
 
-| Rule | Protocol | Port | Action |
-|---|---|---|---|
+### 7.1 Web Network Security Group
+
+**Name:** `web-nsg`  
+**Associated subnet:** `web-subnet`
+
+The following inbound rules were configured:
+
+| Rule Name | Protocol | Destination Port | Action |
+|---|---|---:|---|
 | Allow-HTTP | TCP | 80 | Allow |
 | Allow-HTTPS | TCP | 443 | Allow |
 
-The web NSG was associated with `web-subnet`.
+These rules permit inbound HTTP and HTTPS traffic to resources placed in the web subnet.
 
-### Management Network Security Group
+![Web NSG overview](./04-web-nsg-overview.png)
 
-**NSG Name:** `management-nsg`
+![Web NSG inbound security rules](./05-web-nsg-inbound-rules.png)
 
-The following inbound security rule was configured:
+### 7.2 Management Network Security Group
 
-| Rule | Protocol | Port | Action |
-|---|---|---|---|
+**Name:** `management-nsg`  
+**Associated subnet:** `management-subnet`
+
+The following inbound rule was configured:
+
+| Rule Name | Protocol | Destination Port | Action |
+|---|---|---:|---|
 | Allow-RDP-Trusted-IP | TCP | 3389 | Allow |
 
-RDP access was restricted to a specific trusted public IP address using a `/32` CIDR range.
+The source was restricted to a trusted public IP address using a `/32` CIDR range. This limits the rule to one IPv4 address instead of allowing RDP from all public addresses.
 
-The management NSG was associated with `management-subnet`.
+![Management NSG overview](./06-management-nsg-overview.png)
 
-## 6. Implementation Process
+![Management NSG inbound security rules](./07-management-nsg-inbound-rules.png)
 
-The project was implemented through the following steps:
+## 8. NSG and Subnet Associations
 
-1. Created the `network-security-rg` resource group.
-2. Created the `secure-vnet` virtual network.
-3. Configured the virtual network address space as `10.0.0.0/16`.
-4. Created `web-subnet` using `10.0.1.0/24`.
-5. Created `management-subnet` using `10.0.2.0/24`.
-6. Created the `web-nsg` Network Security Group.
-7. Configured inbound HTTP and HTTPS rules.
-8. Created the `management-nsg` Network Security Group.
-9. Configured restricted RDP access.
-10. Associated each NSG with its respective subnet.
-11. Verified the subnet configurations, inbound rules and NSG associations.
+Each Network Security Group was associated with its corresponding subnet.
 
-## 7. Project Evidence and Screenshots
+- `web-nsg` → `web-subnet`
+- `management-nsg` → `management-subnet`
 
-Screenshots documenting the Azure configuration are stored in this project folder.
+This applies the configured network security rules to resources deployed within the respective subnets.
 
-- `01-resource-group-overview.png` – Resource group configuration.
-- `02-virtual-network-overview.png` – Virtual network overview.
-- `03-web-subnet.png` – Web subnet configuration.
-- `04-management-subnet.png` – Management subnet configuration.
-- `05-web-nsg-overview.png` – Web NSG overview.
-- `06-web-nsg-inbound-rules.png` – HTTP and HTTPS inbound rules.
-- `07-management-nsg-overview.png` – Management NSG overview.
-- `08-management-nsg-inbound-rules.png` – Restricted RDP inbound rule.
-- `09-nsg-subnet-associations.png` – NSG and subnet associations.
+![NSG subnet associations](./08-nsg-subnet-associations.png)
 
-## 8. Security Considerations
+## 9. Verification
 
-- Segmented the virtual network into separate web and management subnets.
-- Applied Network Security Groups to control inbound traffic.
-- Allowed only the required web ports in the web subnet's NSG.
+The following configuration checks were completed:
+
+- Confirmed the VNet address space was `10.0.0.0/16`.
+- Confirmed that the VNet contained two subnets.
+- Verified the web NSG HTTP and HTTPS inbound rules.
+- Verified the management NSG restricted RDP inbound rule.
+- Confirmed that both NSGs were associated with their intended subnets.
+
+The configuration was verified in the Azure Portal. No virtual machines were deployed, so actual network connectivity and application traffic were not tested.
+
+## 10. Security Considerations
+
+- Separated web and management resources into different subnets.
+- Used NSGs to control inbound network traffic.
+- Allowed only the required web ports in the web NSG.
 - Restricted RDP access to a trusted public IP address.
-- Avoided exposing RDP access to all public IP addresses.
+- Avoided allowing RDP access from all public IP addresses.
 
-The trusted public IP used for RDP access may change. If it changes, the NSG rule should be updated accordingly.
+The trusted public IP may change. If it changes, the RDP security rule should be updated.
 
-## 9. Project Outcome
+## 11. Project Outcome
 
 Successfully configured an Azure Virtual Network with two subnets and separate Network Security Groups.
 
-The configuration demonstrates:
+This project demonstrates practical knowledge of:
 
-- Virtual network segmentation.
-- IPv4 subnet planning.
+- Azure virtual networking.
+- IPv4 address planning.
+- Subnet segmentation.
 - Network Security Group configuration.
 - Inbound traffic filtering.
 - Restricted administrative access.
-- Subnet-level NSG association.
+- Subnet-level security associations.
 
-No virtual machines were deployed in this project. Therefore, actual network connectivity and application traffic were not tested.
-
-## 10. Future Improvements
+## 12. Future Improvements
 
 - Deploy a web server into the web subnet.
 - Deploy a management virtual machine into the management subnet.
 - Test HTTP and HTTPS connectivity.
 - Test restricted RDP access.
-- Explore Azure Bastion for secure administrative access.
-- Configure network monitoring and traffic diagnostics.
+- Explore Azure Bastion for secure administration.
+- Implement network monitoring and traffic diagnostics.
 
-## 11. Author
+## 13. Author
 
-**Walter Wodya**  
+**Walter Wodya**
+
 Applied IT Student | Cloud and Infrastructure Enthusiast
 
 GitHub: [WodyaWalter02-byte](https://github.com/WodyaWalter02-byte)
+
+Repository: [Cloud IT Infrastructure Portfolio](https://github.com/WodyaWalter02-byte/cloud-it-infrastructure-portfolio)
