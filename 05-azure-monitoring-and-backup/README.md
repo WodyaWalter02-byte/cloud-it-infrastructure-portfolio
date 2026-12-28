@@ -155,8 +155,6 @@ Existing policy settings were reviewed without making changes.
 
 **Screenshot:**
 
-![Azure Backup Policies](screenshots/05-azure-backup-policies.png)
-
 ![Default Backup Policy Configuration](screenshots/06-default-backup-policy-configuration.png)
 
 ### 6. Backup Protection Verification
