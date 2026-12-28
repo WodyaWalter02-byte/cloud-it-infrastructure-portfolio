@@ -235,5 +235,3 @@ Successfully created and modified files from the client machine and confirmed th
 Applied IT Student | Aspiring Cloud and Infrastructure Engineer
 
 **GitHub:** [WodyaWalter02-byte](https://github.com/WodyaWalter02-byte)
-
-**LinkedIn:** [Add LinkedIn Profile URL]
