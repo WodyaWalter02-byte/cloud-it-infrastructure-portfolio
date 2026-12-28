@@ -1,224 +1,263 @@
 # 05 – Azure Monitoring and Backup
 
+![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Azure Monitor](https://img.shields.io/badge/Azure_Monitor-Monitoring-blue?style=for-the-badge)
+![Azure Backup](https://img.shields.io/badge/Azure_Backup-Data_Protection-green?style=for-the-badge)
+
 ## Project Overview
 
-This project demonstrates the configuration and exploration of Azure monitoring and backup services using Microsoft Azure.
+This project demonstrates the configuration and exploration of Microsoft Azure monitoring and backup services.
 
-The project focuses on Azure Monitor, Recovery Services Vault, backup policy configuration, backup health metrics, and vault security settings.
+It focuses on using Azure Monitor to inspect subscription activity and backup health metrics, alongside configuring an Azure Recovery Services vault and reviewing backup policies and security settings.
 
-The implementation uses Azure's built-in monitoring capabilities and a Recovery Services vault without deploying a virtual machine or enabling paid workload protection.
+The project was implemented using Azure for Students, without deploying a virtual machine or enabling workload backup protection.
 
 ## Project Objectives
 
-- Explore Azure Monitor Activity Logs.
-- Inspect Azure Monitor metrics.
-- Create an Azure Recovery Services vault.
-- Review standard and enhanced backup policies.
-- Examine backup retention and scheduling configurations.
+- Explore Azure Monitor and subscription Activity Logs.
+- Inspect Azure monitoring metrics.
+- Create and configure a Recovery Services vault.
+- Review Azure Backup policies.
+- Understand backup scheduling and retention settings.
 - Verify backup protection status.
-- Review Recovery Services vault security settings.
+- Examine vault security configurations.
 - Explore Azure Monitor alert rule configuration.
 
-## Technologies and Services
+## Technologies Used
 
-- Microsoft Azure
-- Azure Monitor
-- Azure Activity Log
-- Azure Monitor Metrics
-- Azure Recovery Services Vault
-- Azure Backup
-- Azure Backup Policies
-- Azure Backup Health Events
-- Azure Alert Rules
-- Azure Resource Manager
+| Technology | Purpose |
+|---|---|
+| Microsoft Azure | Cloud platform |
+| Azure Monitor | Monitoring and observability |
+| Activity Log | Subscription activity tracking |
+| Azure Metrics | Monitoring metric data |
+| Recovery Services Vault | Backup management |
+| Azure Backup | Backup infrastructure |
+| Backup Policies | Scheduling and retention |
+| Azure Alert Rules | Alert configuration |
+| Azure Resource Manager | Resource management |
 
-## Architecture Overview
+## Architecture
 
-The project uses Azure Monitor to inspect subscription activity and backup health metrics, while a Recovery Services vault provides the backup management infrastructure.
+The project uses Azure Monitor and Recovery Services Vault to demonstrate cloud monitoring and backup management.
 
-**Architecture flow:**
-
-Azure Subscription → Azure Monitor → Activity Log and Metrics
-
-Azure Subscription → Recovery Services Vault → Backup Policies → Backup Protection Management
+```text
+             MICROSOFT AZURE
+                    |
+             Azure Subscription
+                    |
+          +---------+----------+
+          |                    |
+      Azure Monitor      Recovery Services
+          |                    Vault
+     +----+-----+                |
+     |          |          +-----+------+
+ Activity    Metrics      Backup     Security
+   Log                    Policies    Settings
+     |          |             |
+     +----------+-------------+
+                |
+         Monitoring and
+        Backup Management
+```
 
 ## Resource Configuration
 
 | Resource | Configuration |
 |---|---|
-| Resource Group | `monitoring-backup-rg` |
-| Recovery Services Vault | `monitoring-backup-vault` |
+| Resource Group | monitoring-backup-rg |
+| Recovery Services Vault | monitoring-backup-vault |
 | Region | South Africa North |
 | Subscription | Azure for Students |
 | Soft Delete | Enabled – Always On |
 | Encryption | Microsoft-managed key |
 | Vault Security Level | Good |
 
-## Implementation
+## Implementation Steps
 
 ### 1. Resource Group Creation
 
-Created a dedicated resource group named `monitoring-backup-rg` in South Africa North to organise the monitoring and backup project resources.
+Created a dedicated resource group named `monitoring-backup-rg` in South Africa North.
+
+This resource group provides a central location for organising the monitoring and backup infrastructure.
+
+**Screenshot:**
+
+![Resource Group Overview](screenshots/01-resource-group-overview.png)
 
 ### 2. Azure Monitor Activity Log
 
-Accessed Azure Monitor Activity Log to inspect subscription-level management operations.
+Accessed Azure Monitor Activity Log to inspect subscription-level management events.
 
-The Activity Log provides visibility into administrative events such as resource creation, updates, and deletion operations.
+The Activity Log provides visibility into administrative operations, including resource creation, updates and deletion.
+
+**Screenshot:**
+
+![Azure Activity Log](screenshots/02-azure-activity-log.png)
 
 ### 3. Azure Monitor Metrics
 
-Explored Azure Monitor Metrics and inspected the Recovery Services vault's Backup Health Events metric.
+Explored Azure Monitor Metrics and inspected the Backup Health Events metric associated with the Recovery Services vault.
 
-- Resource: `monitoring-backup-vault`
-- Metric: Backup Health Events
-- Aggregation: Count
-- Time range: Last 24 hours
-- Observed value: 0 events
+Metric configuration:
 
-This demonstrated how backup health metrics can be inspected through Azure Monitor.
+| Setting | Value |
+|---|---|
+| Resource | monitoring-backup-vault |
+| Metric | Backup Health Events |
+| Aggregation | Count |
+| Time range | Last 24 hours |
+| Observed value | 0 |
 
-### 4. Recovery Services Vault
+The metric provided an example of how Azure backup health information can be monitored.
+
+**Screenshot:**
+
+![Azure Monitor Metrics](screenshots/03-azure-monitor-metrics.png)
+
+### 4. Recovery Services Vault Creation
 
 Created a Recovery Services vault named `monitoring-backup-vault`.
 
-The vault provides the management infrastructure for Azure Backup and supports different backup workload types.
+The vault provides the infrastructure for managing supported Azure Backup workloads.
 
-### 5. Backup Policy Review
+**Screenshot:**
 
-Inspected the available backup policies:
+![Recovery Services Vault](screenshots/04-recovery-services-vault-overview.png)
 
-- `DefaultPolicy` – Standard Azure Virtual Machine.
-- `EnhancedPolicy` – Enhanced Azure Virtual Machine.
-- `HourlyLogBackup` – SQL Server in Azure VM.
+### 5. Azure Backup Policy Review
 
-The DefaultPolicy configuration showed:
+Explored the available backup policies in the Recovery Services vault.
 
-| Setting | Observed configuration |
+The following policies were identified:
+
+| Policy | Workload | Type |
+|---|---|---|
+| HourlyLogBackup | SQL Server in Azure VM | Workload backup |
+| DefaultPolicy | Azure Virtual Machine | Standard |
+| EnhancedPolicy | Azure Virtual Machine | Enhanced |
+
+The DefaultPolicy configuration was inspected.
+
+**Observed configuration:**
+
+| Setting | Value |
 |---|---|
 | Backup frequency | Daily |
 | Backup time | 10:30 PM |
 | Time zone | UTC |
 | Instant restore retention | 2 days |
-| Daily backup retention | 30 days |
+| Daily retention | 30 days |
 | Weekly retention | Not configured |
 | Monthly retention | Not configured |
 
-The existing policy was inspected without modifying it.
+Existing policy settings were reviewed without making changes.
+
+**Screenshot:**
+
+![Azure Backup Policies](screenshots/05-azure-backup-policies.png)
+
+![Default Backup Policy Configuration](screenshots/06-default-backup-policy-configuration.png)
 
 ### 6. Backup Protection Verification
 
-Reviewed the Backup Items section of the Recovery Services vault.
+Opened the Backup Items section to examine the protection status of supported workloads.
 
 The portal displayed zero protected items across the listed workload categories.
 
 No virtual machine or other workload was enrolled for backup during this project.
 
+**Screenshot:**
+
+![Backup Protection Status](screenshots/07-backup-protected-items-status.png)
+
 ### 7. Recovery Services Vault Security
 
-Reviewed the vault's security configuration.
+Reviewed the Recovery Services vault security settings.
 
-Observed settings included:
+The following configurations were observed:
 
-- Soft Delete: Enabled – Always On.
-- Encryption: Enabled using Microsoft-managed keys.
-- Security Level: Good.
-- Immutable Vault: Not enabled.
-- Multi-User Authorization: Disabled.
+| Security Setting | Status |
+|---|---|
+| Soft Delete | Enabled – Always On |
+| Encryption | Enabled – Microsoft-managed key |
+| Security Level | Good |
+| Immutable Vault | Not enabled |
+| Multi-User Authorization | Disabled |
 
-Soft Delete provides an additional layer of protection against accidental deletion of backup data.
+Soft Delete provides additional protection against accidental deletion of backup data.
+
+**Screenshot:**
+
+![Recovery Vault Security Settings](screenshots/08-recovery-vault-security-settings.png)
 
 ### 8. Azure Monitor Alert Rules
 
-Inspected Azure Monitor Alert Rules and explored the alert creation workflow.
+Explored Azure Monitor Alert Rules and the alert creation workflow.
 
-Reviewed the subscription-level Activity Log alert scope and the alert configuration sections.
+Reviewed subscription-level Activity Log alert scope and the available configuration sections.
 
-No alert rule was deployed.
+No alert rule was deployed during the project.
 
-## Screenshot Evidence
+**Screenshot:**
 
-### Resource Group
-
-![Resource Group Overview](screenshots/01-resource-group-overview.png)
-
-### Azure Monitor Activity Log
-
-![Azure Activity Log](screenshots/02-azure-activity-log.png)
-
-### Azure Monitor Metrics
-
-![Azure Monitor Metrics](screenshots/03-azure-monitor-metrics.png)
-
-### Recovery Services Vault
-
-![Recovery Services Vault](screenshots/04-recovery-services-vault-overview.png)
-
-### Azure Backup Policies
-
-![Azure Backup Policies](screenshots/05-azure-backup-policies.png)
-
-### Default Backup Policy Configuration
-
-![Default Backup Policy](screenshots/06-default-backup-policy-configuration.png)
-
-### Backup Protection Status
-
-![Backup Items](screenshots/07-backup-protected-items-status.png)
-
-### Vault Security Settings
-
-![Vault Security Settings](screenshots/08-recovery-vault-security-settings.png)
-
-### Azure Monitor Alert Rules
-
-![Azure Alert Rules](screenshots/09-azure-monitor-alert-rules.png)
+![Azure Monitor Alert Rules](screenshots/09-azure-monitor-alert-rules.png)
 
 ## Security Considerations
 
-- Used a dedicated resource group to organise project resources.
-- Reviewed backup security settings.
+- Used a dedicated resource group for project organisation.
+- Reviewed Recovery Services vault security settings.
 - Verified that Soft Delete was enabled.
-- Inspected backup policies without modifying existing configurations.
-- Did not expose backup credentials or sensitive access information.
-- Did not enable workload protection or create unnecessary backup storage costs.
+- Inspected backup policy configurations without modifying existing policies.
+- Avoided exposing credentials and sensitive access information.
+- Avoided enabling workload protection and unnecessary backup storage consumption.
 
-## Project Results
+## Results and Verification
 
 Successfully created and inspected an Azure Recovery Services vault and explored Azure monitoring capabilities.
 
 The project demonstrated:
 
-- Subscription activity monitoring.
-- Backup health metric inspection.
+- Subscription activity monitoring using Azure Activity Log.
+- Inspection of Azure Backup Health Events metrics.
 - Recovery Services vault configuration.
 - Backup policy and retention configuration review.
 - Backup protection status verification.
-- Backup vault security inspection.
-- Alert rule configuration exploration.
+- Vault security configuration inspection.
+- Azure Monitor alert rule exploration.
 
-**Note:** This project demonstrates backup infrastructure configuration and policy inspection. It does not demonstrate a completed VM backup or recovery operation because no workload was protected.
+**Implementation limitation:** No workload was protected, and no backup or recovery operation was performed. The project demonstrates backup infrastructure configuration and monitoring concepts rather than a completed backup-and-restore exercise.
 
 ## Skills Demonstrated
 
-- Azure Monitor administration.
-- Azure Activity Log monitoring.
-- Azure Metrics exploration.
-- Azure Backup administration.
-- Recovery Services Vault configuration.
-- Backup policy management.
-- Backup retention concepts.
-- Cloud security configuration.
-- Azure resource management.
+- Azure Monitor administration
+- Azure Activity Log monitoring
+- Azure Metrics exploration
+- Azure Backup administration
+- Recovery Services Vault configuration
+- Backup policy management
+- Backup retention concepts
+- Cloud security configuration
+- Azure resource management
 
 ## Future Improvements
 
-- Deploy a test virtual machine when budget permits.
+- Deploy a test virtual machine when resources permit.
 - Enable VM backup and perform a test recovery.
 - Configure Activity Log alert rules.
-- Create monitoring dashboards.
+- Develop Azure monitoring dashboards.
 - Explore backup job monitoring and reporting.
-- Investigate backup recovery testing procedures.
+- Test backup restoration procedures.
+
+---
+
+**Author:** Walter Wodya
+
+**Platform:** Microsoft Azure
+
+**Project:** 05 – Azure Monitoring and Backup
+
+**Portfolio:** [Cloud IT Infrastructure Portfolio](https://github.com/WodyaWalter02-byte/cloud-it-infrastructure-portfolio)
 
 ---
 
